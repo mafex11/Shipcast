@@ -2,95 +2,160 @@ import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
 import { FeatureGrid } from "@/components/FeatureGrid";
 import { PricingTable } from "@/components/PricingTable";
+import { ReleaseTerminal } from "@/components/ReleaseTerminal";
 
 export default function Home() {
   const brewCommand = "brew install mafex11/tap/shipcast";
 
   return (
-    <div className="min-h-screen bg-white">
-      <nav className="border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex-shrink-0 font-bold text-xl text-gray-900">
-              ShipCast
+    <div className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
+      {/* Nav */}
+      <nav className="border-b border-[var(--paper-edge)]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          <div className="flex items-center justify-between h-16">
+            <div className="flex items-center gap-2">
+              <span className="live-dot h-2.5 w-2.5 rounded-full bg-[var(--signal)]" />
+              <span className="font-mono font-medium tracking-tight text-[var(--ink)]">
+                shipcast
+              </span>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-6 text-sm">
               <a
-                href="https://github.com/mafex11/ShipCast"
+                href="https://github.com/mafex11/Shipcast"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-600 hover:text-gray-900"
+                className="text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors"
               >
                 GitHub
               </a>
               <Link
                 href="/api/auth/signin"
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                className="text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors"
               >
-                Sign In
+                Sign in
               </Link>
             </div>
           </div>
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
-            Push a tag. Ship a Mac app.
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-            Zero-config CI pipeline that turns GitHub tags into signed, notarized,
-            auto-updating Mac apps. No Apple Developer account required during development.
-          </p>
-          <div className="flex flex-col items-center gap-4">
-            <div className="flex items-center gap-2 bg-gray-100 px-6 py-3 rounded-lg">
-              <code className="text-sm font-mono">{brewCommand}</code>
+      <main className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Hero */}
+        <section className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center pt-16 pb-20 lg:pt-24 lg:pb-28">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-faint)]">
+              Mac app distribution
+            </p>
+            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.05] tracking-tight">
+              Push a tag.
+              <br />
+              Ship a Mac app.
+            </h1>
+            <p className="mt-6 text-lg leading-relaxed text-[var(--ink-soft)] max-w-md">
+              Shipcast turns a git tag into a signed, notarized,
+              auto-updating, brew-installable Mac app — then hosts the update
+              feed so every copy stays current. Your certificates never leave
+              your machine.
+            </p>
+
+            <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <Link
+                href="/api/auth/signin"
+                className="inline-flex items-center rounded-lg bg-[var(--signal)] px-5 py-3 text-sm font-medium text-white hover:brightness-95 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--signal)]"
+              >
+                Start shipping — free during beta
+              </Link>
+            </div>
+
+            <div className="mt-5 inline-flex items-center gap-4 rounded-lg border border-[var(--paper-edge)] bg-white px-4 py-2.5">
+              <span className="font-mono text-[var(--ink-faint)] select-none">$</span>
+              <code className="font-mono text-sm text-[var(--ink)]">
+                {brewCommand}
+              </code>
               <CopyButton text={brewCommand} />
             </div>
-            <p className="text-sm text-gray-500">
-              Free and open source. MIT licensed.
-            </p>
           </div>
-        </div>
 
-        <FeatureGrid />
+          {/* Signature: the release terminal */}
+          <ReleaseTerminal />
+        </section>
 
-        <div className="mt-16">
-          <PricingTable />
-        </div>
+        {/* The problem, stated plainly */}
+        <section className="border-t border-[var(--paper-edge)] py-16 lg:py-20">
+          <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-faint)]">
+                Why it exists
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight">
+                Shipping a Mac app is the part nobody tells you about.
+              </h2>
+            </div>
+            <div className="space-y-5 text-[15px] leading-relaxed text-[var(--ink-soft)]">
+              <p>
+                You can build the app. Then comes code signing, hardened
+                runtime, notarization, stapling, Gatekeeper, a Sparkle appcast,
+                a Homebrew cask — and the dreaded{" "}
+                <span className="font-mono text-[var(--ink)]">
+                  &ldquo;app is damaged and can&rsquo;t be opened.&rdquo;
+                </span>
+              </p>
+              <p>
+                Microsoft App Center hosted Sparkle feeds for years, then shut
+                it down with nothing to replace it. Shipcast is that missing
+                piece: the CLI does the signing dance on your machine, and the
+                hosted feed keeps every installed copy updating itself.
+              </p>
+            </div>
+          </div>
+        </section>
 
-        <div className="mt-16 text-center">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
-            Ready to ship?
-          </h2>
-          <p className="text-gray-600 mb-8">
-            Get started with the CLI and push your first release in minutes.
+        {/* What it does */}
+        <section className="pb-4">
+          <p className="font-mono text-xs uppercase tracking-widest text-[var(--ink-faint)]">
+            What you get
           </p>
-          <Link
-            href="/api/auth/signin"
-            className="inline-block px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
-          >
-            Get Started
-          </Link>
-        </div>
+          <div className="mt-4">
+            <FeatureGrid />
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section className="border-t border-[var(--paper-edge)] py-16 lg:py-20">
+          <PricingTable />
+        </section>
+
+        {/* Closing CTA */}
+        <section className="border-t border-[var(--paper-edge)] py-16 lg:py-20">
+          <div className="flex flex-col items-start gap-6">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight max-w-lg">
+              Your next release could install with brew.
+            </h2>
+            <div className="inline-flex items-center gap-4 rounded-lg border border-[var(--paper-edge)] bg-white px-4 py-2.5">
+              <span className="font-mono text-[var(--ink-faint)] select-none">$</span>
+              <code className="font-mono text-sm text-[var(--ink)]">
+                {brewCommand}
+              </code>
+              <CopyButton text={brewCommand} />
+            </div>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-gray-200 mt-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center text-gray-600 text-sm">
-            <p>
-              Built by{" "}
-              <a
-                href="https://github.com/mafex11"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 hover:text-blue-800"
-              >
-                mafex11
-              </a>
-            </p>
-          </div>
+      <footer className="border-t border-[var(--paper-edge)]">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-[var(--ink-faint)]">
+          <span className="font-mono">shipcast · MIT licensed</span>
+          <span>
+            Built by{" "}
+            <a
+              href="https://github.com/mafex11"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors"
+            >
+              mafex11
+            </a>
+          </span>
         </div>
       </footer>
     </div>

@@ -14,9 +14,10 @@ export function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-sm"
+      aria-label={copied ? "Copied" : "Copy command"}
+      className="font-mono text-xs uppercase tracking-widest text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--signal)]"
     >
-      {copied ? "Copied!" : "Copy"}
+      {copied ? "copied" : "copy"}
     </button>
   );
 }

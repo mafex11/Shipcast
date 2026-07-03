@@ -4,6 +4,10 @@ import { prisma } from "./prisma";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
+  // Required behind Vercel's proxy / a custom domain: without it NextAuth v5
+  // refuses to infer the callback URL and sign-in silently fails.
+  trustHost: true,
+  secret: process.env.NEXTAUTH_SECRET,
   callbacks: {
     ...authConfig.callbacks,
     async signIn({ profile }) {
