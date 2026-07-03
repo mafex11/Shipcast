@@ -28,16 +28,17 @@ async function getAppData(slug: string, userId: string) {
 
   if (!app) return null;
 
-  const chartData = app.fetchDailies.reduce((acc, fd) => {
+  type ChartRow = { date: string } & Record<string, number | string>;
+  const chartData: ChartRow[] = [];
+  for (const fd of app.fetchDailies) {
     const dateStr = fd.date.toISOString().split("T")[0];
-    const existing = acc.find((d) => d.date === dateStr);
-    if (existing) {
-      existing[fd.version] = fd.fetchCount;
-    } else {
-      acc.push({ date: dateStr, [fd.version]: fd.fetchCount });
+    let existing = chartData.find((d) => d.date === dateStr);
+    if (!existing) {
+      existing = { date: dateStr };
+      chartData.push(existing);
     }
-    return acc;
-  }, [] as Array<{ date: string; [version: string]: number | string }>);
+    existing[fd.version] = fd.fetchCount;
+  }
 
   return { app, chartData };
 }
