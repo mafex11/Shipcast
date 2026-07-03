@@ -1,15 +1,11 @@
 import NextAuth from "next-auth";
-import GitHub from "next-auth/providers/github";
+import { authConfig } from "@/auth.config";
 import { prisma } from "./prisma";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  providers: [
-    GitHub({
-      clientId: process.env.GITHUB_ID,
-      clientSecret: process.env.GITHUB_SECRET,
-    }),
-  ],
+  ...authConfig,
   callbacks: {
+    ...authConfig.callbacks,
     async signIn({ profile }) {
       if (!profile?.id || !profile?.login) {
         return false;

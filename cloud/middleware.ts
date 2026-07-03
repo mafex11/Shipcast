@@ -1,10 +1,11 @@
-import { auth } from "@/lib/auth";
+import NextAuth from "next-auth";
+import { authConfig } from "@/auth.config";
 
-export default auth((req) => {
-  if (req.nextUrl.pathname.startsWith("/dashboard") && !req.auth) {
-    return Response.redirect(new URL("/api/auth/signin", req.url));
-  }
-});
+// Middleware runs on the Edge runtime, so it uses only the Prisma-free
+// authConfig. The `authorized` callback in authConfig gates /dashboard.
+export const { auth: middleware } = NextAuth(authConfig);
+
+export default middleware;
 
 export const config = {
   matcher: ["/dashboard/:path*"],
