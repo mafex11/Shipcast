@@ -3,6 +3,26 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { randomBytes } from "crypto";
+import { revalidatePath } from "next/cache";
+
+// Regenerate the caller's API token. Invalidates the old one immediately —
+// any CI or shell using it must be updated with the new value.
+export async function regenerateToken() {
+  const session = await auth();
+  if (!session?.user?.id) {
+    return { error: "Unauthorized" };
+  }
+
+  const token = `sct_${randomBytes(24).toString("hex")}`;
+  await prisma.user.update({
+    where: { id: session.user.id },
+    data: { apiToken: token },
+  });
+
+  revalidatePath("/dashboard/settings");
+  return { success: true, token };
+}
 
 const createAppSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/, "Slug must contain only lowercase letters, numbers, and hyphens"),

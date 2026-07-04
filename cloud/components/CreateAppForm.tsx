@@ -30,20 +30,26 @@ export function CreateAppForm() {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+        className="rounded-lg bg-[var(--signal)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--signal-bright)] transition-colors"
       >
-        Create New App
+        Create app
       </button>
     );
   }
 
+  const inputClass =
+    "w-full rounded-lg border border-[var(--line)] bg-[var(--panel)] px-3 py-2 text-sm text-[var(--ink)] placeholder:text-[var(--faint)] focus:outline-none focus:border-[var(--signal)]";
+
   return (
-    <div className="bg-white rounded-lg shadow p-6">
-      <h2 className="text-xl font-semibold mb-4">Create New App</h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
+    <div className="max-w-md rounded-2xl border border-[var(--line)] bg-[var(--card)] p-6">
+      <h2 className="text-lg font-bold tracking-tight">Create app</h2>
+      <form onSubmit={handleSubmit} className="mt-4 space-y-4">
         <div>
-          <label htmlFor="slug" className="block text-sm font-medium text-gray-700 mb-1">
-            Slug (URL-safe identifier)
+          <label
+            htmlFor="slug"
+            className="block text-sm font-medium text-[var(--ink2)] mb-1.5"
+          >
+            Slug
           </label>
           <input
             type="text"
@@ -51,38 +57,42 @@ export function CreateAppForm() {
             name="slug"
             pattern="[a-z0-9-]+"
             required
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={inputClass}
             placeholder="my-app"
           />
-          <p className="text-xs text-gray-500 mt-1">
-            Only lowercase letters, numbers, and hyphens
+          <p className="mt-1.5 text-xs text-[var(--muted)]">
+            Lowercase letters, numbers, and hyphens. This becomes your appcast
+            URL.
           </p>
         </div>
         <div>
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
-            Display Name
+          <label
+            htmlFor="name"
+            className="block text-sm font-medium text-[var(--ink2)] mb-1.5"
+          >
+            Display name
           </label>
           <input
             type="text"
             id="name"
             name="name"
             required
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={inputClass}
             placeholder="My App"
           />
         </div>
         {error && (
-          <div className="text-sm text-red-600 bg-red-50 p-3 rounded">
+          <div className="rounded-lg border border-[var(--signal)]/40 bg-[var(--signal)]/10 px-3 py-2 text-sm text-[var(--signal-bright)]">
             {error}
           </div>
         )}
-        <div className="flex gap-2">
+        <div className="flex gap-3">
           <button
             type="submit"
             disabled={pending}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400"
+            className="rounded-lg bg-[var(--signal)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--signal-bright)] transition-colors disabled:opacity-50"
           >
-            {pending ? "Creating..." : "Create"}
+            {pending ? "Creating…" : "Create"}
           </button>
           <button
             type="button"
@@ -90,7 +100,7 @@ export function CreateAppForm() {
               setIsOpen(false);
               setError(null);
             }}
-            className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300"
+            className="rounded-lg border border-[var(--line2)] px-4 py-2.5 text-sm text-[var(--ink2)] hover:text-[var(--ink)] transition-colors"
           >
             Cancel
           </button>
