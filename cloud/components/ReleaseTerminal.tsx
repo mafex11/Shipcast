@@ -95,7 +95,7 @@ export function ReleaseTerminal() {
               variants={line}
               className="flex items-center gap-3 pl-1 mt-3"
             >
-              <span className="live-dot h-2.5 w-2.5 rounded-full bg-[var(--signal)]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[var(--signal)]" />
               <span className="text-[var(--ink)]">{l.text}</span>
             </motion.div>
           );
