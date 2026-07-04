@@ -1,35 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  /* Cool paper desktop + dark terminal inset. Deliberately not cream. */
-  --paper: #f6f7f8;
-  --paper-edge: #e7e9ec;
-  --ink: #16181d;
-  --ink-soft: #565b66;
-  --ink-faint: #8b909b;
-  --signal: #ff4d2e; /* used only for the live dot + primary CTA */
-  --term-bg: #14161b;
-  --term-line: #262a32;
-  --term-dim: #6d7684;
-  --term-text: #d6dae0;
-  --term-green: #57d977;
+  /* Dark mode. Deep ink base, layered panels, single vermilion signal. */
+  --bg: #0b0c0f;
+  --panel: #121419;
+  --card: #16181f;
+  --ink: #f4f5f7;
+  --ink-2: #c3c7d0;
+  --muted: #8a909e;
+  --faint: #5b616e;
+  --line: #23262f;
+  --line-2: #2d313c;
+  --signal: #ff4d2e;
+  --signal-bright: #ff6b4f;
+  --green: #57d977;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-edge: var(--paper-edge);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
   --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-faint: var(--ink-faint);
+  --color-ink2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line2: var(--line-2);
   --color-signal: var(--signal);
+  --color-signalBright: var(--signal-bright);
+  --color-green: var(--green);
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
+  --max-content: 1120px;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 @keyframes livePulse {
@@ -39,19 +52,8 @@ body {
     transform: scale(1);
   }
   50% {
-    opacity: 0.35;
-    transform: scale(0.82);
-  }
-}
-
-@keyframes lineIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    opacity: 0.3;
+    transform: scale(0.8);
   }
 }
 
@@ -59,15 +61,11 @@ body {
   animation: livePulse 1.6s ease-in-out infinite;
 }
 
-.term-line {
-  opacity: 0;
-  animation: lineIn 0.35s ease-out forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .live-dot,
-  .term-line {
+  html {
+    scroll-behavior: auto;
+  }
+  .live-dot {
     animation: none;
-    opacity: 1;
   }
 }

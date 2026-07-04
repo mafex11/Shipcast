@@ -15,9 +15,9 @@ export function CopyButton({ text }: { text: string }) {
     <button
       onClick={handleCopy}
       aria-label={copied ? "Copied" : "Copy command"}
-      className="font-mono text-xs uppercase tracking-widest text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--signal)]"
+      className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--faint)] hover:text-[var(--ink)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--signal)]"
     >
-      {copied ? "copied" : "copy"}
+      {copied ? "copied ✓" : "copy"}
     </button>
   );
 }

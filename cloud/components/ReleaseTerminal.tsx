@@ -1,11 +1,15 @@
-// The hero artifact: a macOS terminal running `shipcast release`, cascading
-// through the real pipeline stages and ending on a live appcast feed.
-// Static markup (staggered CSS reveal only) so it renders as a server component.
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+
+// The signature: a macOS terminal running `shipcast release`, with the
+// pipeline stages typing themselves in one after another, ending on a live
+// appcast feed. Motion is orchestrated (staggered children) so it reads as a
+// single run, not scattered effects.
 
 type Line =
   | { kind: "prompt"; text: string }
   | { kind: "stage"; n: string; label: string; detail: string }
-  | { kind: "note"; text: string }
   | { kind: "live"; text: string };
 
 const lines: Line[] = [
@@ -21,56 +25,82 @@ const lines: Line[] = [
 ];
 
 export function ReleaseTerminal() {
+  const reduce = useReducedMotion();
+
+  const container = {
+    hidden: {},
+    show: {
+      transition: { staggerChildren: reduce ? 0 : 0.13, delayChildren: 0.2 },
+    },
+  };
+  const line = {
+    hidden: { opacity: 0, y: reduce ? 0 : 6 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: "easeOut" as const } },
+  };
+
   return (
-    <div className="rounded-xl bg-[var(--term-bg)] shadow-2xl shadow-black/25 ring-1 ring-black/10 overflow-hidden">
-      {/* window chrome */}
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--term-line)]">
+    <motion.div
+      initial={reduce ? false : { opacity: 0, scale: 0.98, y: 12 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="relative rounded-xl bg-[#0e1014] ring-1 ring-white/10 shadow-2xl shadow-black/60 overflow-hidden"
+    >
+      {/* ambient signal glow */}
+      <div className="pointer-events-none absolute -inset-px rounded-xl bg-[radial-gradient(60%_50%_at_80%_100%,rgba(255,77,46,0.10),transparent)]" />
+
+      <div className="relative flex items-center gap-2 px-4 py-3 border-b border-white/8">
         <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
         <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
         <span className="h-3 w-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 font-mono text-xs text-[var(--term-dim)]">
+        <span className="ml-3 font-mono text-xs text-[var(--faint)]">
           nimbus — shipcast — 80×24
         </span>
       </div>
 
-      <div className="p-5 sm:p-6 font-mono text-[13px] leading-relaxed">
-        {lines.map((line, i) => {
-          const delay = { animationDelay: `${i * 0.12}s` };
-          if (line.kind === "prompt") {
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.4 }}
+        className="relative p-5 sm:p-6 font-mono text-[13px] leading-relaxed"
+      >
+        {lines.map((l, i) => {
+          if (l.kind === "prompt") {
             return (
-              <div key={i} className="term-line flex gap-2" style={delay}>
-                <span className="text-[var(--term-green)]">➜</span>
-                <span className="text-[var(--term-dim)]">~/nimbus</span>
-                <span className="text-[var(--term-text)]">{line.text}</span>
-              </div>
+              <motion.div key={i} variants={line} className="flex gap-2">
+                <span className="text-[var(--green)]">➜</span>
+                <span className="text-[var(--faint)]">~/nimbus</span>
+                <span className="text-[var(--ink)]">{l.text}</span>
+              </motion.div>
             );
           }
-          if (line.kind === "stage") {
+          if (l.kind === "stage") {
             return (
-              <div
+              <motion.div
                 key={i}
-                className="term-line flex items-baseline gap-3 pl-1"
-                style={delay}
+                variants={line}
+                className="flex items-baseline gap-3 pl-1"
               >
-                <span className="text-[var(--term-dim)]">{line.n}</span>
-                <span className="text-[var(--term-green)]">✓</span>
-                <span className="text-[var(--term-text)] w-20">{line.label}</span>
-                <span className="text-[var(--term-dim)]">{line.detail}</span>
-              </div>
+                <span className="text-[var(--faint)]">{l.n}</span>
+                <span className="text-[var(--green)]">✓</span>
+                <span className="text-[var(--ink2)] w-20">{l.label}</span>
+                <span className="text-[var(--faint)]">{l.detail}</span>
+              </motion.div>
             );
           }
           return (
-            <div
+            <motion.div
               key={i}
-              className="term-line flex items-center gap-3 pl-1 mt-3"
-              style={delay}
+              variants={line}
+              className="flex items-center gap-3 pl-1 mt-3"
             >
               <span className="live-dot h-2.5 w-2.5 rounded-full bg-[var(--signal)]" />
-              <span className="text-[var(--term-text)]">{line.text}</span>
-            </div>
+              <span className="text-[var(--ink)]">{l.text}</span>
+            </motion.div>
           );
         })}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
