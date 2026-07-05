@@ -52,7 +52,7 @@ export default async function AppDashboardPage({
   const session = await auth();
 
   if (!session?.user?.id) {
-    redirect("/api/auth/signin");
+    redirect("/login");
   }
 
   const data = await getAppData(slug, session.user.id);

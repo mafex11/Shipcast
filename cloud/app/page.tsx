@@ -29,7 +29,7 @@ export default function Home() {
                 GitHub
               </a>
               <Link
-                href="/api/auth/signin"
+                href="/login"
                 className="text-[var(--muted)] hover:text-[var(--ink)] transition-colors"
               >
                 Sign in
@@ -61,7 +61,7 @@ export default function Home() {
 
           <div className="mt-10 flex flex-col sm:flex-row items-center gap-4">
             <Link
-              href="/api/auth/signin"
+              href="/login"
               className="inline-flex items-center rounded-lg bg-[var(--signal)] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[var(--signal-bright)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--signal)]"
             >
               Start shipping — free during beta

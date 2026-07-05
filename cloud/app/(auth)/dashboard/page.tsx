@@ -42,7 +42,7 @@ async function getAppsWithStats(userId: string) {
 export default async function DashboardPage() {
   const session = await auth();
   if (!session?.user?.id) {
-    redirect("/api/auth/signin");
+    redirect("/login");
   }
 
   const apps = await getAppsWithStats(session.user.id);

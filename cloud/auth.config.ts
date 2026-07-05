@@ -11,6 +11,12 @@ export const authConfig = {
       clientSecret: process.env.GITHUB_SECRET,
     }),
   ],
+  // Use our own branded sign-in page instead of NextAuth's generic, unbranded
+  // OAuth interstitial — a stock "sign in with X" form on a new domain is
+  // exactly what Google Safe Browsing flags as a phishing page.
+  pages: {
+    signIn: "/login",
+  },
   callbacks: {
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
